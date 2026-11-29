@@ -9,7 +9,10 @@ services:
     plan: free
     rootDir: backend/eureka-server
     healthCheckPath: /actuator/health
-    
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+
   # ==========================================
   # API Gateway
   # ==========================================
@@ -25,9 +28,14 @@ services:
         value: prod
       - key: INTERNAL_GATEWAY_KEY
         sync: false
-      - key: EUREKA_SERVER_URL
-        value: https://fintrack-eurekaserver.onrender.com/eureka/
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: web
+          name: eureka-server
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: JWT_SECRET
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
         sync: false
 
   # ==========================================
@@ -43,14 +51,17 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      - key: EUREKA_SERVER_URL
-        value: https://fintrack-eurekaserver.onrender.com/eureka/
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: web
+          name: eureka-server
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: JWT_SECRET
         sync: false
       - key: SPRING_DATASOURCE_URL
-        value: jdbc:postgresql://db.iopschksmghvgfctefuq.supabase.co:5432/postgres
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        value: postgres
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
       - key: SMTP_HOST
@@ -58,20 +69,20 @@ services:
       - key: SMTP_PORT
         value: "587"
       - key: SMTP_USERNAME
-        value: "tsivaharshavardhanreddy08@gmail.com"
+        sync: false
       - key: SMTP_PASSWORD
         sync: false
       - key: SMTP_FROM_EMAIL
-        value: "tsivaharshavardhanreddy08@gmail.com"
+        sync: false
       - key: SMTP_ENABLED
         value: "true"
       - key: FRONTEND_URL
-        value: "https://fintrack-tau-teal.vercel.app"
+        sync: false
       - key: PASSWORD_RESET_TOKEN_TTL_MINUTES
         value: "30"
       - key: INTERNAL_GATEWAY_KEY
         sync: false
-        
+
   # ==========================================
   # Category Service
   # ==========================================
@@ -85,43 +96,20 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      - key: EUREKA_SERVER_URL
-        value: https://fintrack-eurekaserver.onrender.com/eureka/
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: web
+          name: eureka-server
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: JWT_SECRET
         sync: false
       - key: SPRING_DATASOURCE_URL
-        value: jdbc:postgresql://db.iopschksmghvgfctefuq.supabase.co:5432/postgres
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        value: postgres
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
       - key: INTERNAL_GATEWAY_KEY
-        sync: false
-
-  # ==========================================
-  # Expense Service
-  # ==========================================
-  - type: web
-    name: expense-service
-    env: docker
-    region: oregon
-    plan: free
-    rootDir: backend/expense-service
-    healthCheckPath: /actuator/health
-    envVars:
-      - key: SPRING_PROFILES_ACTIVE
-        value: prod
-      - key: INTERNAL_GATEWAY_KEY
-        sync: false
-      - key: EUREKA_SERVER_URL
-        value: https://fintrack-eurekaserver.onrender.com/eureka/
-      - key: JWT_SECRET
-        sync: false
-      - key: SPRING_DATASOURCE_URL
-        value: jdbc:postgresql://db.iopschksmghvgfctefuq.supabase.co:5432/postgres
-      - key: SPRING_DATASOURCE_USERNAME
-        value: postgres
-      - key: SPRING_DATASOURCE_PASSWORD
         sync: false
 
   # ==========================================
@@ -139,14 +127,17 @@ services:
         value: prod
       - key: INTERNAL_GATEWAY_KEY
         sync: false
-      - key: EUREKA_SERVER_URL
-        value: https://fintrack-eurekaserver.onrender.com/eureka/
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: web
+          name: eureka-server
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: JWT_SECRET
         sync: false
       - key: SPRING_DATASOURCE_URL
-        value: jdbc:postgresql://db.iopschksmghvgfctefuq.supabase.co:5432/postgres
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        value: postgres
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
 
@@ -165,14 +156,17 @@ services:
         value: prod
       - key: INTERNAL_GATEWAY_KEY
         sync: false
-      - key: EUREKA_SERVER_URL
-        value: https://fintrack-eurekaserver.onrender.com/eureka/
+      - key: EUREKA_SERVER_HOST
+        fromService:
+          type: web
+          name: eureka-server
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
       - key: JWT_SECRET
         sync: false
       - key: SPRING_DATASOURCE_URL
-        value: jdbc:postgresql://db.iopschksmghvgfctefuq.supabase.co:5432/postgres
+        sync: false
       - key: SPRING_DATASOURCE_USERNAME
-        value: postgres
+        sync: false
       - key: SPRING_DATASOURCE_PASSWORD
         sync: false
       - key: SMTP_HOST
@@ -180,10 +174,12 @@ services:
       - key: SMTP_PORT
         value: "587"
       - key: SMTP_USERNAME
-        value: "tsivaharshavardhanreddy08@gmail.com"
+        sync: false
       - key: SMTP_PASSWORD
         sync: false
       - key: SMTP_FROM_EMAIL
-        value: "tsivaharshavardhanreddy08@gmail.com"
+        sync: false
       - key: SMTP_ENABLED
         value: "true"
+      - key: FRONTEND_URL
+        sync: false

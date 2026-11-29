@@ -61,4 +61,12 @@ Thumbs.db
 .env
 .env.local
 .env.production
+application-local.properties
+application-local.yml
+application-local.yaml
+
+# Eclipse workspace metadata & local audit report
+.metadata/
+backend/.metadata/
+FINTRACK_ERROR_REPORT.md
 
